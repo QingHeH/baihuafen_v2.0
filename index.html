@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考公百化分检测</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">考公百化分检测</div>
+            <div class="description">将百分比转换为分数，只需输入分母数字</div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="question-list" id="questionList">
+            <!-- 题目将通过JavaScript动态生成 -->
+        </div>
+        
+        <div class="button-group">
+            <button class="btn btn-primary" id="submitBtn">提交答案</button>
+            <button class="btn btn-secondary" id="resetBtn">重新开始</button>
+            <button class="btn btn-info" id="showRankBtn">查看排行榜</button>
+        </div>
+        
+        <div class="total-score" id="totalScore">
+            <div class="score-title">最终成绩</div>
+            <div class="score-number" id="scoreNumber">0分</div>
+            <div class="score-detail" id="scoreDetail">答对 0/0 题</div>
+            <div class="score-input-group">
+                <input type="text" id="playerName" placeholder="输入您的名字保存成绩" maxlength="10">
+                <button class="btn btn-save" id="saveScoreBtn">保存成绩</button>
+            </div>
+        </div>
+        
+        <!-- 排行榜弹窗 -->
+        <div class="modal-overlay" id="rankModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>历史排行榜</h3>
+                    <button class="close-btn" id="closeRankBtn">&times;</button>
+                </div>
+                <div class="rank-list" id="rankList">
+                    <!-- 排行榜内容将通过JavaScript动态生成 -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="clearRankBtn">清空排行榜</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

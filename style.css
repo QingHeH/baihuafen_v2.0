@@ -1,0 +1,430 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 1px solid #eaeaea;
+    background: linear-gradient(135deg, #1a73e8, #0d62d9);
+    color: white;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.progress-bar {
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    margin: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: #1a73e8;
+    transition: width 0.5s;
+    width: 0%;
+}
+
+.question-list {
+    padding: 0 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.question-item {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.question-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.fraction-input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.fraction-symbol {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-right: 10px;
+}
+
+.answer-input {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 18px;
+    transition: border-color 0.3s;
+    background-color: #fafafa;
+}
+
+.answer-input:focus {
+    border-color: #1a73e8;
+    background-color: white;
+    outline: none;
+}
+
+.answer-input.correct {
+    border-color: #34a853;
+    background-color: #f0f9f0;
+}
+
+.answer-input.incorrect {
+    border-color: #ea4335;
+    background-color: #fef0f0;
+}
+
+.answer-input:disabled {
+    background-color: #f8f9fa;
+    color: #666;
+}
+
+.input-tip {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+/* 答案显示区域 */
+.answer-display {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #1a73e8;
+    display: none;
+}
+
+.correct-answer {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.answer-status {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.answer-status.correct {
+    color: #34a853;
+}
+
+.answer-status.incorrect {
+    color: #ea4335;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: pointer;
+    flex: 1;
+    min-width: 100px;
+}
+
+.btn-primary {
+    background-color: #1a73e8;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0d62d9;
+}
+
+.btn-secondary {
+    background-color: #f1f3f4;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #e4e6e8;
+}
+
+.btn-info {
+    background-color: #34a853;
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #2e8b47;
+}
+
+.btn-save {
+    background-color: #fbbc05;
+    color: white;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+.btn-save:hover {
+    background-color: #e6a704;
+}
+
+/* 总成绩显示 */
+.total-score {
+    background: linear-gradient(135deg, #1a73e8, #0d62d9);
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    margin: 20px;
+    color: white;
+    display: none;
+}
+
+.score-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.score-number {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.score-detail {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.score-input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#playerName {
+    flex: 2;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* 排行榜弹窗 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #1a73e8, #0d62d9);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-list {
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.rank-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #1a73e8;
+}
+
+.rank-number {
+    font-weight: 600;
+    color: #1a73e8;
+    min-width: 30px;
+}
+
+.rank-name {
+    flex: 1;
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+.rank-score {
+    font-weight: 600;
+    color: #34a853;
+    min-width: 60px;
+    text-align: right;
+}
+
+.rank-date {
+    font-size: 12px;
+    color: #666;
+    min-width: 80px;
+    text-align: right;
+}
+
+.rank-top {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border-left-color: #fbbc05;
+}
+
+.rank-top .rank-number {
+    color: #e6a704;
+    font-weight: 700;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eaeaea;
+    text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 16px;
+    }
+    
+    .header {
+        padding: 20px 15px;
+    }
+    
+    .title {
+        font-size: 24px;
+    }
+    
+    .description {
+        font-size: 14px;
+    }
+    
+    .question-item {
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+    
+    .question-title {
+        font-size: 16px;
+    }
+    
+    .answer-input {
+        padding: 12px;
+        font-size: 16px;
+    }
+    
+    .score-number {
+        font-size: 40px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    
+    .score-input-group {
+        flex-direction: column;
+    }
+    
+    #playerName {
+        margin-bottom: 10px;
+    }
+}
